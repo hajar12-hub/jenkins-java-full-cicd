@@ -37,7 +37,11 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=jenkins-java-full-cicd'
+                    sh '''
+                        ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:5.7.0.6970:sonar \
+                        -Dsonar.projectKey=jenkins-java-full-cicd \
+                        -Dsonar.token=$SONAR_AUTH_TOKEN
+                    '''
                 }
             }
         }
