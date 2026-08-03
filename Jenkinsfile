@@ -33,6 +33,14 @@ pipeline {
                                 fingerprint: true
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh './mvnw sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
